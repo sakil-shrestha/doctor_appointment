@@ -1,0 +1,58 @@
+
+name: Deploy Laravel Doctor Appointment
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy to AWS EC2
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy application on EC2
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_USER: ${{ secrets.EC2_USER }}
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          EC2_KNOWN_HOSTS: ${{ secrets.EC2_KNOWN_HOSTS }}
+
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+          printf '%s\n' "$EC2_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+          ssh -i ~/.ssh/deploy_key \
+            -o StrictHostKeyChecking=yes \
+            "$EC2_USER@$EC2_HOST" << 'EOF'
+
+            set -e
+
+            echo "Starting deployment..."
+
+            cd ~/doctor-appointment
+
+            echo "Pulling latest code..."
+            git pull --ff-only origin main
+
+            echo "Building Docker image..."
+            docker compose build app
+
+            echo "Restarting containers..."
+            docker compose up -d
+
+            echo "Running database migrations..."
+            docker compose exec -T app php artisan migrate --force
+
+            echo "Deployment completed successfully!"
+
+          EOF
