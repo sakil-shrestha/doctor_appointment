@@ -12,6 +12,7 @@
 
             <a class="hover:text-emerald-600">Home</a>
             <a class="hover:text-emerald-600">Doctors</a>
+            <a class="hover:text-emerald-600">Doctors</a>
             <a class="hover:text-emerald-600">Appointments</a>
             <a class="hover:text-emerald-600">Contact</a>
             <a class="hover:text-emerald-600">Contact</a>
