@@ -5,7 +5,7 @@
     <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
 
         <h1 class="text-2xl font-bold text-emerald-600">
-            Clinic Nepal
+            Clinic Nepal using ci/cd
         </h1>
 
         <div class="hidden md:flex gap-10 text-sm font-medium">
@@ -13,6 +13,7 @@
             <a class="hover:text-emerald-600">Home</a>
             <a class="hover:text-emerald-600">Doctors</a>
             <a class="hover:text-emerald-600">Appointments</a>
+            <a class="hover:text-emerald-600">Contact</a>
             <a class="hover:text-emerald-600">Contact</a>
 
         </div>
