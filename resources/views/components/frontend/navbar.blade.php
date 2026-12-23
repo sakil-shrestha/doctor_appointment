@@ -11,6 +11,7 @@
         <div class="hidden md:flex gap-10 text-sm font-medium">
 
             <a class="hover:text-emerald-600">Home</a>
+            <a class="hover:text-emerald-600">Home</a>
             <a class="hover:text-emerald-600">Doctors</a>
            
             
