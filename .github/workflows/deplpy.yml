@@ -41,6 +41,9 @@ jobs:
 
             cd ~/doctor_appointment
 
+            echo "copying .env file..."
+            cp .env.example .env
+
             echo "Pulling latest code..."
             git pull --ff-only origin main
 
