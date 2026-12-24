@@ -47,12 +47,12 @@ jobs:
 
             echo "copying .env file..."
             cp .env.example .env
-            
+
             echo "Building Docker image..."
             docker compose build app
 
             echo "Restarting containers..."
-            docker compose up -d
+            docker compose up -d  
 
             echo "Running database migrations..."
             docker compose exec -T app php artisan migrate --force
