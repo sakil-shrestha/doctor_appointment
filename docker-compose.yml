@@ -20,7 +20,7 @@ services:
     container_name: mysql-db
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: doctor-appointment
+      MYSQL_DATABASE: doctor_appointment
       MYSQL_USER: test
       MYSQL_PASSWORD: test
     ports:
