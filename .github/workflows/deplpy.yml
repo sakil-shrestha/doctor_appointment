@@ -39,7 +39,7 @@ jobs:
 
             echo "Starting deployment..."
 
-            cd ~/doctor-appointment
+            cd ~/doctor_appointment
 
             echo "Pulling latest code..."
             git pull --ff-only origin main
