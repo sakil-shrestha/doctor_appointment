@@ -46,10 +46,14 @@ jobs:
             git pull --ff-only origin main
 
             echo "copying .env file..."
-            cp .env.example .env
 
-           
+            if [ ! -f .env]; then
+              cp .env.example .env
+            else
+              echo ".env file already exists"
+            fi
 
+          
             echo "Building Docker image..."
             docker compose build app
 
