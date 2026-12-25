@@ -3,7 +3,7 @@ services:
     build: .
     container_name: doctor-appointment
     ports:
-    - "127.0.0.1:9000:9000"
+    - "127.0.0.1:8000:9000"
     restart: unless-stopped
     env_file:
       - .env
