@@ -48,6 +48,8 @@ jobs:
             echo "copying .env file..."
             cp .env.example .env
 
+           
+
             echo "Building Docker image..."
             docker compose build app
 
@@ -56,6 +58,9 @@ jobs:
 
             echo "Running database migrations..."
             docker compose exec -T app php artisan migrate --force
+
+             echo "generating application key..."
+             docker compose exec -T app php artisan key:generate
 
             echo "Deployment completed successfully!"
 
